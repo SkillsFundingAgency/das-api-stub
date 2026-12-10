@@ -1,5 +1,6 @@
 ﻿using Microsoft.Azure.Cosmos.Table;
 using Microsoft.Extensions.Options;
+using SFA.DAS.WireMockService.Mappings;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,12 +15,12 @@ namespace SFA.DAS.WireMockServiceWeb
     public interface IDataRepository
     {
         string GetData(HttpMethod method, string url);
-        Task<DataRepository.MappingData> InsertOrReplace(HttpMethod method, string url, object jsonData, HttpStatusCode httpStatusCode = HttpStatusCode.OK);
+        Task<MappingData> InsertOrReplace(HttpMethod method, string url, object jsonData, HttpStatusCode httpStatusCode = HttpStatusCode.OK);
         Task DropTableStorage();
         Task CreateTableStorage();
-        IEnumerable<DataRepository.MappingData> GetAll();
-        Task<DataRepository.MappingData> Delete(HttpMethod method, string url);
-        IEnumerable<DataRepository.MappingData> Find(string url);
+        IEnumerable<MappingData> GetAll();
+        Task<MappingData> Delete(HttpMethod method, string url);
+        IEnumerable<MappingData> Find(string url);
     }
 
     public class DataRepository : IDataRepository
@@ -58,14 +59,6 @@ namespace SFA.DAS.WireMockServiceWeb
             {
                 Console.WriteLine("Table {0} already exists", tableName);
             }
-        }
-
-        public class MappingData : TableEntity
-        {
-            public string HttpMethod { get; set; }
-            public string Url { get; set; }
-            public string Data { get; set; }
-            public int HttpStatusCode { get; set; }
         }
 
         public string GetData(HttpMethod method, string url)
