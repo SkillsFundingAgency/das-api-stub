@@ -16,4 +16,8 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="6.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SFA.DAS.WireMockService.Mappings\SFA.DAS.WireMockService.Mappings.csproj" />
+  </ItemGroup>
+
 </Project>
