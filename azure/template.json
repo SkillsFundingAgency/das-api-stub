@@ -317,6 +317,10 @@
                                 {
                                     "name": "StartAdminInterface",
                                     "value": "true"
+                                },
+                                {
+                                    "name": "ApiStubSettings:StorageAccountConnectionString",
+                                    "value": "[parameters('sharedStorageAccountConnectionString')]"
                                 }
                             ]
                         }

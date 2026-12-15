@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace SFA.DAS.WireMockServiceWeb
+namespace SFA.DAS.WireMockService.Mappings
 {
-    internal class RouteDefinition
+    public class RouteDefinition
     {
-        public RouteDefinition(DataRepository.MappingData route)
+        public RouteDefinition(MappingData route)
         {
             Data = route.Data;
             HttpMethod = route.HttpMethod;
@@ -16,7 +16,7 @@ namespace SFA.DAS.WireMockServiceWeb
             HttpStatusCode = route.HttpStatusCode;
         }
 
-        private void SetQueryStringParameters(DataRepository.MappingData route)
+        private void SetQueryStringParameters(MappingData route)
         {
             if (route.Url.IndexOf("?", StringComparison.Ordinal) < 0) return;
             var query = HttpUtility.ParseQueryString(route.Url.Split("?").Last());

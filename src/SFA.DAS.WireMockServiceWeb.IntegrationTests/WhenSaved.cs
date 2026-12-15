@@ -1,4 +1,4 @@
-using FluentAssertions;
+﻿using FluentAssertions;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
@@ -213,7 +213,7 @@ namespace SFA.DAS.WireMockServiceWeb.IntegrationTests
                 save.EnsureSuccessStatusCode();
             }
 
-            var actual = await _webApiClient.GetFromJsonAsync<DataRepository.MappingData[]>("api-stub/find?url=abc");
+            var actual = await _webApiClient.GetFromJsonAsync<SFA.DAS.WireMockService.Mappings.MappingData[]>("api-stub/find?url=abc");
             Debug.Assert(actual != null, nameof(actual) + " != null");
             actual.Select(a => a.Url).Should().BeEquivalentTo(expected.Take(3));
         }
